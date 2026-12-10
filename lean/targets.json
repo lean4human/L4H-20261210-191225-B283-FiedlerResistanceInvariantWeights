@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-191225-B283-FiedlerResistanceInvariantWeights",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be a finite connected simple graph with at least three vertices. For a positive edge conductance $\\omega:E\\to(0,\\infty)$, let $\\lambda_2(G;\\omega)$ be the second-smallest eigenvalue of the weighted graph Laplacian. Let $R(G;\\omega)$ be the sum of the effective resistances over all unordered pairs of distinct vertices, and let $R(G)$ be the same sum when every edge has conductance $1$.\n\nDoes every such $G$ admit a positive conductance $\\omega$ with $R(G;\\omega)=R(G)$ that is invariant under every automorphism of $G$ and satisfies\n$$\n\\lambda_2(G;\\omega')\\le \\lambda_2(G;\\omega)\n$$\nfor every positive edge conductance $\\omega'$ with $R(G;\\omega')=R(G)$? Invariance means $\\omega(\\{\\sigma(u),\\sigma(v)\\})=\\omega(\\{u,v\\})$ for every graph automorphism $\\sigma$ and every edge $\\{u,v\\}\\in E$.",
+          "title": "Cruz Ortega–Menéndez–Conde conjecture on invariant weights at fixed total effective resistance",
+          "value": "The conjecture asks whether graph symmetry can be imposed on an optimizer of algebraic connectivity under a fixed total effective resistance constraint."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是至少有三个顶点的有限连通简单图。对正边电导 $\\omega:E\\to(0,\\infty)$，记 $\\lambda_2(G;\\omega)$ 为加权图拉普拉斯算子的第二小特征值，记 $R(G;\\omega)$ 为所有无序相异顶点对的有效电阻之和。记 $R(G)$ 为每条边的电导均为 $1$ 时的总有效电阻。\n\n对每个这样的 $G$，是否都存在一组正边电导 $\\omega$，既满足 $R(G;\\omega)=R(G)$，又在 $G$ 的每个自同构下不变，且对每组满足 $R(G;\\omega')=R(G)$ 的正边电导 $\\omega'$ 都有\n$$\n\\lambda_2(G;\\omega')\\le \\lambda_2(G;\\omega)?\n$$\n自同构不变指对任意图自同构 $\\sigma$ 和任意边 $\\{u,v\\}\\in E$，都有 $\\omega(\\{\\sigma(u),\\sigma(v)\\})=\\omega(\\{u,v\\})$。",
+          "title": "固定总有效电阻时最优边权的自同构不变性猜想（Cruz Ortega 与 Menéndez–Conde）",
+          "value": "这个猜想考察在固定总有效电阻的约束下，能否让代数连通性的最大化边权保持底图的全部对称性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alonso Cruz Ortega",
+          "Federico Menéndez–Conde"
+        ],
+        "locator": "arXiv:2306.08187v1, §5, p. 7 (PDF and printed), equation (3) and the unnumbered conjecture immediately following it.",
+        "path": "README.md",
+        "prior_credit": "Cruz Ortega and Menéndez–Conde proposed the conjecture. Their Theorem 5.1 handles P₃, and Lemma 5.3 and Corollary 5.4 establish the symmetry of optimal end weights for P₄. TrureTuring contributors refuted the full conjecture in Lean with K₂,₃.",
+        "revision": "43e0e00afe2a095da4073dfa574d02ba99580f3e",
+        "sha256": "656f5e52bad5ca7d56d5379e2d8e6ff6ac904655602132a17956b9ea03171f09"
+      },
+      "state": "preparing",
+      "target_digest": "8f530b0f5684d9562fb1f99a24b5b342bd590124cce940639871f7cb6796d471"
+    }
+  }
 }
