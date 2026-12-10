@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite connected simple graph with at least three vertices.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ n (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], G.Connected → 3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such $G$ admit a positive conductance $\\omega$ with $R(G;\\omega)=R(G)$",
+      "id": "conductances-baseline",
+      "lean_fragment": "(∀ e ∈ G.edgeSet, 0 < w e) ∧ cruzMenendezResistanceTotalRes G w = cruzMenendezResistanceTotalRes G 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weighted Laplacian is\n$$\n(L_\\omega x)(u)=\\sum_{v:\\{u,v\\}\\in E}\\omega(\\{u,v\\})(x(u)-x(v)).\n$$",
+      "id": "weighted-laplacian",
+      "lean_fragment": "fun i j => if i = j then ∑ k with G.Adj i k, w s(i,k)\n    else if G.Adj i j then -w s(i,j) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\lambda_2(G;\\omega)$ be the second-smallest eigenvalue of the weighted graph Laplacian.",
+      "id": "algebraic-connectivity",
+      "lean_fragment": "sInf {r | ∃ x : Fin n → Real, x ≠ 0 ∧ ∑ i, x i = 0 ∧\n    r = dotProduct x (cruzMenendezResistanceWLap G w *ᵥ x) / dotProduct x x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For distinct vertices $i,j$, let $h$ satisfy $h(i)=1$, $h(j)=0$ and $(L_\\omega h)(k)=0$ at every other vertex $k$.",
+      "id": "harmonic-boundary",
+      "lean_fragment": "x i = 1 ∧ x j = 0 ∧ ∀ k, k ≠ i → k ≠ j → (cruzMenendezResistanceWLap G w *ᵥ x) k = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The effective resistance between $i$ and $j$ is $\\frac{1}{(L_\\omega h)(i)}$.",
+      "id": "pair-resistance",
+      "lean_fragment": "if i = j then 0 else 1 / (cruzMenendezResistanceWLap G w *ᵥ cruzMenendezResistanceHarmonicExt G w i j) i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $R(G;\\omega)$ be the sum of the effective resistances over all unordered pairs of distinct vertices, and let $R(G)$ be the same sum when every edge has conductance $1$.",
+      "id": "total-resistance",
+      "lean_fragment": "∑ p : Sym2 (Fin n) with ¬ p.IsDiag, cruzMenendezResistancePairRes G w p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Invariance means $\\omega(\\{\\sigma(u),\\sigma(v)\\})=\\omega(\\{u,v\\})$ for every graph automorphism $\\sigma$ and every edge $\\{u,v\\}\\in E$.",
+      "id": "automorphism-invariance",
+      "lean_fragment": "∀ σ : G ≃g G, ∀ e ∈ G.edgeSet, w (e.map σ) = w e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such $G$ admit a positive conductance $\\omega$ with $R(G;\\omega)=R(G)$ that is invariant under every automorphism of $G$ and satisfies\n$$\n\\lambda_2(G;\\omega')\\le \\lambda_2(G;\\omega)\n$$\nfor every positive edge conductance $\\omega'$ with $R(G;\\omega')=R(G)$?",
+      "id": "maximum-attainment",
+      "lean_fragment": "∃ w, cruzMenendezResistanceFeasible G w ∧ cruzMenendezResistanceAutInvariant G w ∧\n      ∀ w', cruzMenendezResistanceFeasible G w' → cruzMenendezResistanceLambda2 G w' ≤ cruzMenendezResistanceLambda2 G w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On a connected simple graph with two vertices the resistance constraint forces the sole edge to have conductance $1$, so the conjecture holds there automatically.",
+      "id": "two-vertex-boundary",
+      "lean_fragment": "G.Connected → 3 ≤ n →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-43e0e00afe2a095da4073dfa574d02ba99580f3e",
+  "reading": {
+    "en": {
+      "contribution": "The target records the entire invariant-maximizer assertion with strict edge positivity, the unit-resistance baseline, all graph automorphisms and comparison against all feasible conductances. TrureTuring’s fixed result supplies a disproof on K₂,₃, to be verified in the topic repository CI.",
+      "credit": "Credit for the conjecture belongs to Alonso Cruz Ortega and Federico Menéndez–Conde (2023). Their paper treats the paths P₃ and P₄. The full refutation is credited to TrureTuring contributors, fixed commit 5f1bb01d92f79c036c93b564d2a7931573620ef4, declaration FiedlerResistanceInvariantWeightsRefutation.result.",
+      "motivation": "Cruz Ortega and Menéndez–Conde ask whether the symmetry principle for absolute algebraic connectivity survives when total effective resistance is fixed instead. Their original question is in Section 5 immediately below equation (3), arXiv:2306.08187v1.",
+      "statement": "Let $G=(V,E)$ be a finite connected simple graph with at least three vertices. For a positive edge conductance $\\omega:E\\to(0,\\infty)$, let $\\lambda_2(G;\\omega)$ be the second-smallest eigenvalue of the weighted graph Laplacian. Let $R(G;\\omega)$ be the sum of the effective resistances over all unordered pairs of distinct vertices, and let $R(G)$ be the same sum when every edge has conductance $1$.\n\nDoes every such $G$ admit a positive conductance $\\omega$ with $R(G;\\omega)=R(G)$ that is invariant under every automorphism of $G$ and satisfies\n$$\n\\lambda_2(G;\\omega')\\le \\lambda_2(G;\\omega)\n$$\nfor every positive edge conductance $\\omega'$ with $R(G;\\omega')=R(G)$? Invariance means $\\omega(\\{\\sigma(u),\\sigma(v)\\})=\\omega(\\{u,v\\})$ for every graph automorphism $\\sigma$ and every edge $\\{u,v\\}\\in E$.",
+      "title": "Cruz Ortega–Menéndez–Conde conjecture on invariant weights at fixed total effective resistance"
+    },
+    "zh": {
+      "contribution": "形式化完整保留正边电导、单位电导的总电阻基准、全部自同构以及对所有可行赋权的最大值比较。已有 TrureTuring 的连通完全二部图 K₂,₃ 反例可用于否证，题仓 CI 负责验证引用。",
+      "credit": "猜想由 Alonso Cruz Ortega 与 Federico Menéndez–Conde 于 2023 年提出，原论文处理三、四顶点路径。完整否证归功于 TrureTuring 贡献者的固定提交 5f1bb01d92f79c036c93b564d2a7931573620ef4 中的 result 声明。",
+      "motivation": "Cruz Ortega 与 Menéndez–Conde 在固定总有效电阻的优化问题中询问能否保持边权的图自同构不变性，试图推广绝对代数连通性的对称最优赋权性质。原题见 2023 年论文第 5 节公式 (3) 后的猜想。",
+      "statement": "设 $G=(V,E)$ 是至少有三个顶点的有限连通简单图。对正边电导 $\\omega:E\\to(0,\\infty)$，记 $\\lambda_2(G;\\omega)$ 为加权图拉普拉斯算子的第二小特征值，记 $R(G;\\omega)$ 为所有无序相异顶点对的有效电阻之和。记 $R(G)$ 为每条边的电导均为 $1$ 时的总有效电阻。\n\n对每个这样的 $G$，是否都存在一组正边电导 $\\omega$，既满足 $R(G;\\omega)=R(G)$，又在 $G$ 的每个自同构下不变，且对每组满足 $R(G;\\omega')=R(G)$ 的正边电导 $\\omega'$ 都有\n$$\n\\lambda_2(G;\\omega')\\le \\lambda_2(G;\\omega)?\n$$\n自同构不变指对任意图自同构 $\\sigma$ 和任意边 $\\{u,v\\}\\in E$，都有 $\\omega(\\{\\sigma(u),\\sigma(v)\\})=\\omega(\\{u,v\\})$。",
+      "title": "固定总有效电阻时最优边权的自同构不变性猜想（Cruz Ortega 与 Menéndez–Conde）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-191225-B283-FiedlerResistanceInvariantWeights",
+  "review_scope": {
+    "boundary_cases": "The order-two connected simple graph has only one edge and feasibility forces unit conductance, yielding an invariant maximum. Orders below two have no second eigenvalue. PairRes counts non-diagonal vertex pairs once, while EffRes defines the coincident pair as zero.",
+    "correspondence": {
+      "conclusion": "There exists a feasible invariant assignment whose algebraic connectivity is at least that of every feasible competitor, including those that break graph symmetry.",
+      "correspondence": "The nine renamed definitions and wishpool_target_prop in the frozen file have the same bodies as wLap through claim in the fixed upstream lines 58–101 after identifier renaming and the local noncomputable modifiers. The domains and directions agree with the paper and both decoded translations.",
+      "definitions": "Section 2 specifies positive weights on unordered edges, the unit-weight graph and the ordinary weighted Laplacian. Section 3 defines the second eigenvalue using a Rayleigh quotient. Section 4 defines the harmonic extension, reciprocal-current pair resistance and total unordered-pair resistance.",
+      "hypotheses": "The graph is finite, connected and simple, with enough vertices for the second eigenvalue. The optimizer and competitors have strictly positive edge conductances and total effective resistance equal to the unit-weight baseline. Invariance applies to the optimizer.",
+      "reviewer": "site-review-BoUIHYW5QE9WjrdOnHBeok7ceElKZpz_l-iRyvzvMhk",
+      "scope": "This is the authors’ complete graph-wide invariance conjecture. The general quantitative optimization directions for paths and graphs discussed in the introduction are recorded separately, along with the paper’s low-order path results and the team’s exact K₂,₃ disproof.",
+      "source_statement": "The original unnumbered conjecture in Section 5, page 7, follows equation (3) in arXiv:2306.08187v1 and repeats the abstract and final paragraph of Section 1. It asks whether every graph has an automorphism-invariant optimizer at the unweighted total resistance."
+    },
+    "dependencies": "The target uses Mathlib graph connectivity, real ordered algebra, matrices and dot products. Mathematical identification uses the original paper’s Courant–Fischer formula and Definitions 4.1–4.2. The proof candidate imports Target and the upstream refutation at the full pinned SHA.",
+    "domains": "Finite graphs are represented on Fin n, with decidable adjacency and Sym2-indexed real conductances. Nonedges are ignored. All comparisons use the positive connected domain, the ordinary Laplacian and real-valued harmonic voltages.",
+    "nonvacuity": "The unit-weight assignment is always feasible and invariant. The mean-zero nonzero test-vector family is nonempty for n at least three. Section 4 assures unique harmonic extension on the positive connected domain, so all resistances used in the comparison are finite.",
+    "preparer": "site-publication-43e0e00afe2a095da4073dfa574d02ba99580f3e",
+    "reviewer": "site-review-BoUIHYW5QE9WjrdOnHBeok7ceElKZpz_l-iRyvzvMhk",
+    "source_sha256": "656f5e52bad5ca7d56d5379e2d8e6ff6ac904655602132a17956b9ea03171f09",
+    "target_digest": "8f530b0f5684d9562fb1f99a24b5b342bd590124cce940639871f7cb6796d471"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alonso Cruz Ortega",
+      "Federico Menéndez–Conde"
+    ],
+    "locator": "arXiv:2306.08187v1, §5, p. 7 (PDF and printed), equation (3) and the unnumbered conjecture immediately following it.",
+    "path": "README.md",
+    "prior_credit": "Cruz Ortega and Menéndez–Conde proposed the conjecture. Their Theorem 5.1 handles P₃, and Lemma 5.3 and Corollary 5.4 establish the symmetry of optimal end weights for P₄. TrureTuring contributors refuted the full conjecture in Lean with K₂,₃.",
+    "revision": "43e0e00afe2a095da4073dfa574d02ba99580f3e",
+    "sha256": "656f5e52bad5ca7d56d5379e2d8e6ff6ac904655602132a17956b9ea03171f09"
+  },
+  "source_digest": "656f5e52bad5ca7d56d5379e2d8e6ff6ac904655602132a17956b9ea03171f09",
+  "sources": {
+    "README.md": {
+      "sha256": "656f5e52bad5ca7d56d5379e2d8e6ff6ac904655602132a17956b9ea03171f09"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Algebra.Order.Star.Real\nimport Mathlib.LinearAlgebra.Matrix.DotProduct\nimport Mathlib.LinearAlgebra.Matrix.Notation\nimport Mathlib.Tactic.LinearCombination\n\nopen Matrix Finset\n\n/-- Definitions from D5/S3/Combinatorics/SpectralGraph/FiedlerResistanceInvariantWeightsRefutation.lean,\n    commit 5f1bb01d92f79c036c93b564d2a7931573620ef4, lines 58–101. -/\nnoncomputable def cruzMenendezResistanceWLap {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (w : Sym2 (Fin n) → Real) : Matrix (Fin n) (Fin n) Real :=\n  fun i j => if i = j then ∑ k with G.Adj i k, w s(i,k)\n    else if G.Adj i j then -w s(i,j) else 0\n\nnoncomputable def cruzMenendezResistanceLambda2 {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (w : Sym2 (Fin n) → Real) : Real :=\n  sInf {r | ∃ x : Fin n → Real, x ≠ 0 ∧ ∑ i, x i = 0 ∧\n    r = dotProduct x (cruzMenendezResistanceWLap G w *ᵥ x) / dotProduct x x}\n\ndef cruzMenendezResistanceHarmonic {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (w : Sym2 (Fin n) → Real) (i j : Fin n) (x : Fin n → Real) : Prop :=\n  x i = 1 ∧ x j = 0 ∧ ∀ k, k ≠ i → k ≠ j → (cruzMenendezResistanceWLap G w *ᵥ x) k = 0\n\nnoncomputable def cruzMenendezResistanceHarmonicExt {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (w : Sym2 (Fin n) → Real) (i j : Fin n) : Fin n → Real := by\n  classical\n  exact if h : ∃ x, cruzMenendezResistanceHarmonic G w i j x then Classical.choose h else 0\n\nnoncomputable def cruzMenendezResistanceEffRes {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (w : Sym2 (Fin n) → Real) (i j : Fin n) : Real :=\n  if i = j then 0 else 1 / (cruzMenendezResistanceWLap G w *ᵥ cruzMenendezResistanceHarmonicExt G w i j) i\n\nnoncomputable def cruzMenendezResistancePairRes {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (w : Sym2 (Fin n) → Real) : Sym2 (Fin n) → Real :=\n  Sym2.lift ⟨fun i j => cruzMenendezResistanceEffRes G w (min i j) (max i j), by\n    intro i j; dsimp; rw [min_comm, max_comm]⟩\n\nnoncomputable def cruzMenendezResistanceTotalRes {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (w : Sym2 (Fin n) → Real) : Real :=\n  ∑ p : Sym2 (Fin n) with ¬ p.IsDiag, cruzMenendezResistancePairRes G w p\n\ndef cruzMenendezResistanceFeasible {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (w : Sym2 (Fin n) → Real) : Prop :=\n  (∀ e ∈ G.edgeSet, 0 < w e) ∧ cruzMenendezResistanceTotalRes G w = cruzMenendezResistanceTotalRes G 1\n\ndef cruzMenendezResistanceAutInvariant {n : Nat} (G : SimpleGraph (Fin n))\n    (w : Sym2 (Fin n) → Real) : Prop :=\n  ∀ σ : G ≃g G, ∀ e ∈ G.edgeSet, w (e.map σ) = w e\n\ndef wishpool_target_prop : Prop :=\n  ∀ n (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], G.Connected → 3 ≤ n →\n    ∃ w, cruzMenendezResistanceFeasible G w ∧ cruzMenendezResistanceAutInvariant G w ∧\n      ∀ w', cruzMenendezResistanceFeasible G w' → cruzMenendezResistanceLambda2 G w' ≤ cruzMenendezResistanceLambda2 G w\n",
+    "state": "preparing",
+    "target_digest": "8f530b0f5684d9562fb1f99a24b5b342bd590124cce940639871f7cb6796d471"
+  },
+  "target_id": "proposition"
+}

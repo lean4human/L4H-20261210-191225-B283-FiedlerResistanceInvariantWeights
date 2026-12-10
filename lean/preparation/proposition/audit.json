@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Orders zero and one lack a second eigenvalue. A connected simple graph of order two has one edge, and resistance equality forces that edge to have unit conductance.",
+      "clause": "graph-domain",
+      "conclusion": "For every graph satisfying these hypotheses the succeeding existential statement must hold, matching the phrase for every graph in the abstract.",
+      "definitions": "SimpleGraph gives symmetric irreflexive adjacency, as in the unordered edge set in Section 2 on page 3.",
+      "dependencies": "Decidable adjacency is available for finite vertex sets. Relabelling any finite graph by Fin n preserves graph structure and the weighted invariants.",
+      "hypotheses": "The explicit connectivity and order hypotheses ensure that the algebraic connectivity and effective resistance in the question are defined.",
+      "nonvacuity": "Connected simple graphs on at least three vertices exist, including paths and the five-vertex complete bipartite graph used by the fixed refutation.",
+      "quantifiers": "The universal quantifier ranges over all natural orders and all simple graphs on Fin n, covering every finite graph after labelling its vertices.",
+      "scope_and_credit": "The graph-wide scope is attributed to Cruz Ortega and Menéndez–Conde, 2023, in the abstract, introduction and Section 5 of arXiv:2306.08187v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit conductance is strictly positive on each edge. Nonedge and diagonal function values are unused by the weighted Laplacian.",
+      "clause": "conductances-baseline",
+      "conclusion": "The chosen maximizer and each compared assignment must lie on the same total-resistance level set, with no bound on the sum of their edge weights.",
+      "definitions": "A function on Sym2 restricts to the unordered edges. The function 1 assigns unit conductance to every edge, exactly the unweighted baseline.",
+      "dependencies": "Feasibility uses cruzMenendezResistanceTotalRes and the edge set, and the target uses the corresponding weighted Laplacian in both resistance and connectivity.",
+      "hypotheses": "Strict edge positivity and equality with the unit-weight total resistance are precisely the constraints from Section 2 and equation (3).",
+      "nonvacuity": "The feasible set contains the constant-one function, since its weighted total resistance equals itself and its edges all have positive weight.",
+      "quantifiers": "The target existentially chooses a real weight function for each graph, and feasibility is also required for every competing assignment.",
+      "scope_and_credit": "Positive conductances and unit weights are defined in Section 2, page 3. The fixed resistance condition is from the authors’ equation (3), page 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex with no incident edges has a zero row. The target assumes connectivity and at least three vertices, so isolated vertices cannot arise.",
+      "clause": "weighted-laplacian",
+      "conclusion": "Multiplication of this matrix by x yields the sum of conductance times the difference x(u) minus x(v), as printed in Section 2.",
+      "definitions": "The matrix diagonal is the incident conductance sum, an adjacent off-diagonal entry is minus the edge conductance, and all other entries are zero.",
+      "dependencies": "The finite sums and matrix-vector products use the imported Mathlib graph and matrix definitions. No normalized Laplacian is used in the target.",
+      "hypotheses": "SimpleGraph adjacency excludes loops and is symmetric. The use of s(i,k) means the conductance is common to both orientations of an edge.",
+      "nonvacuity": "For the unit-weight feasible assignment the matrix is the ordinary graph Laplacian, and constant vectors are in its kernel.",
+      "quantifiers": "The formula applies to every real vertex vector and every vertex of the finite graph for each weight assignment considered in the claim.",
+      "scope_and_credit": "This is the ordinary unnormalized weighted Laplacian defined by Cruz Ortega and Menéndez–Conde on page 3, lines 117–132 of the archived text.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector is expressly excluded, so the denominator is positive. The mean-zero subspace contains nonzero vectors whenever n is at least two.",
+      "clause": "algebraic-connectivity",
+      "conclusion": "The denominator is the squared Euclidean norm and the numerator is the quadratic form of the weighted Laplacian. Their quotient has the original spectral value.",
+      "definitions": "For a positive weighted connected graph the constant vector spans the kernel. Courant–Fischer gives the second-smallest eigenvalue as this Rayleigh minimum.",
+      "dependencies": "Section 3 invokes the Courant–Fischer–Weyl theorem. In finite dimension the sphere in the mean-zero subspace is compact, so the infimum equals the stated minimum.",
+      "hypotheses": "The graph order is at least three and conductances are positive on edges for the optimizer and all feasible competitors, as required for the eigenvalue interpretation.",
+      "nonvacuity": "A vector supported on two distinct vertices with values 1 and minus 1 provides a nonzero mean-zero test vector. Positivity bounds the Rayleigh set below.",
+      "quantifiers": "The real infimum ranges over Rayleigh quotient values of all nonzero vectors whose coordinate sum vanishes, for each graph and weight function.",
+      "scope_and_credit": "Section 3, page 4, lines 144–150 supplies this definition of algebraic connectivity. Fiedler’s different absolute-connectivity constraint is contextual.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident vertices are handled by the separate zero-diagonal branch of EffRes. The fallback zero in HarmonicExt is inactive for distinct vertices on the positive connected domain.",
+      "clause": "harmonic-boundary",
+      "conclusion": "HarmonicExt selects a witness satisfying exactly this predicate when it exists. On the intended domain uniqueness fixes the voltage used in pair resistance.",
+      "definitions": "The harmonic predicate represents the Dirichlet voltage problem with one volt at i, zero at j, and zero net current at the remaining vertices.",
+      "dependencies": "The predicate depends only on the weighted Laplacian, and HarmonicExt uses Classical.choose after testing existence. No harmonic certificate is assumed as an additional target hypothesis.",
+      "hypotheses": "The connected graph and strictly positive conductances in feasibility ensure the Dirichlet extension exists uniquely, as stated at the start of Section 4.",
+      "nonvacuity": "The original paper states existence and uniqueness of the harmonic extension on connected weighted graphs, and the prescribed pair provides a nonempty boundary.",
+      "quantifiers": "For each distinct pair of vertices the predicate specifies both boundary values and universally requires a zero Laplacian at every vertex outside that pair.",
+      "scope_and_credit": "The harmonic extension and boundary values are given in Section 4, page 5, lines 196–205, in the original authors’ Definition 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For identical vertices the resistance is explicitly zero, matching the source. The distinct-pair reciprocal is well defined on the feasible domain.",
+      "clause": "pair-resistance",
+      "conclusion": "The formula yields the resistance metric in Definition 4.1. PairRes chooses min and max representatives of the unordered pair, preserving that resistance by symmetry.",
+      "definitions": "EffRes takes the reciprocal of the weighted Laplacian of the harmonic extension at the unit-voltage boundary vertex, exactly the boundary current expression.",
+      "dependencies": "EffRes uses HarmonicExt and WLap. The Sym2 lift in PairRes is well defined using min_comm and max_comm to give the same result under representative exchange.",
+      "hypotheses": "Distinct vertices and strict positive edge conductances on a connected graph give positive effective conductance, so the reciprocal represents ordinary resistance.",
+      "nonvacuity": "The positive connected domain has a unique harmonic voltage and positive boundary current, so the distinct-pair formula measures a genuine finite resistance.",
+      "quantifiers": "The effective resistance function is defined for every pair of labelled vertices and weight assignment, with the distinct positive connected pairs used in total resistance.",
+      "scope_and_credit": "Definition 4.1 on page 5, lines 201–209, supplies the reciprocal-current expression, the zero diagonal and the metric symmetry used for unordered pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each unordered distinct pair contributes once. There is no factor of two from ordered pairs and no contribution from a coincident pair.",
+      "clause": "total-resistance",
+      "conclusion": "The sum represents R(G;ω), and evaluating it at the constant-one function represents R(G). Their equality is imposed by Feasible.",
+      "definitions": "Sym2 models unordered pairs, and the non-diagonal filter excludes loops in the summation. The paper’s diagonal value is zero, hence exclusion preserves the sum.",
+      "dependencies": "TotalRes uses PairRes, which calls EffRes with the ordered canonical representatives min and max. Section 4 establishes metric symmetry on the intended domain.",
+      "hypotheses": "Connectedness and positive conductances ensure each summand is the finite effective resistance specified by the source, with no adjacency restriction on the summation.",
+      "nonvacuity": "Every graph in the target has at least three vertices and hence has distinct unordered pairs whose resistances are well defined under unit weights.",
+      "quantifiers": "TotalRes is a sum over the finite set of all non-diagonal unordered vertex pairs, including pairs of vertices that share no edge.",
+      "scope_and_credit": "Definition 4.2, page 5, lines 217–226, explicitly includes every vertex pair regardless of adjacency. The unweighted convention is on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a graph with trivial automorphism group the condition is automatic. For an edge-transitive graph it enforces one common conductance on its edges.",
+      "clause": "automorphism-invariance",
+      "conclusion": "The equation w(e.map σ) = w(e) expresses precisely that the weights are invariant under all graph automorphisms; it leaves competitors unrestricted by symmetry.",
+      "definitions": "A graph automorphism is an adjacency-preserving vertex bijection. Sym2.map sends an unordered edge to the unordered pair of its image vertices.",
+      "dependencies": "Only the SimpleGraph isomorphism and Sym2.map are involved. The claim separately requires feasibility and maximum attainment.",
+      "hypotheses": "The invariance equation applies to actual graph edges. Graph isomorphisms preserve adjacency, so the image of an edge is also an edge.",
+      "nonvacuity": "Every graph has the identity automorphism and the constant-one feasible assignment satisfies the invariance predicate, so the predicate is meaningful.",
+      "quantifiers": "For the existentially chosen feasible assignment the target universally quantifies over every graph isomorphism from G to itself and every edge of G.",
+      "scope_and_credit": "The unnumbered conjecture immediately after equation (3), page 7, requires invariance under automorphisms of the graph. The condition is the authors’ original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No uniqueness or strict inequality is required. If the constrained supremum is unattained then the existence statement is false, consistent with the original assertion of attainment.",
+      "clause": "maximum-attainment",
+      "conclusion": "The inequality direction is lambda2 of the competitor less than or equal to lambda2 of the chosen assignment. This asserts existence and global maximality together.",
+      "definitions": "The inequality is the universal comparison defining an attained maximum over the fixed-resistance feasible family in equation (3).",
+      "dependencies": "The final proposition is built from exactly the definitions of feasibility, invariance and Rayleigh connectivity. The upstream result has type not claim, the negation of this whole proposition.",
+      "hypotheses": "Both the candidate and all competitors must be positive and preserve the unweighted total resistance. Only the candidate is required to be invariant.",
+      "nonvacuity": "The constant-one weights supply a feasible competitor for every graph. The graph and competitor domains are nonempty, and the universal assertion can be negated by one graph.",
+      "quantifiers": "For every connected graph of the stated order there must exist a single feasible invariant w such that every feasible competing weight w prime has connectivity at most that of w.",
+      "scope_and_credit": "Equation (3) and the immediately following conjecture on page 7 are due to Cruz Ortega and Menéndez–Conde. The fixed TrureTuring result at K2,3 resolves that full question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One vertex or zero vertices has no second eigenvalue. The meaningful two-vertex case is explicitly accounted for in the frozen README and both translations.",
+      "clause": "two-vertex-boundary",
+      "conclusion": "All feasible assignments on the sole edge agree with unit weight, hence the invariant assignment attains the maximum. The omitted case is automatically true.",
+      "definitions": "With two vertices and connectivity, simplicity leaves precisely one edge; its pair resistance is the reciprocal of its positive conductance.",
+      "dependencies": "This check uses Definition 4.1 for the boundary current and Definition 4.2 for the sum over the single unordered pair, together with the graph domain.",
+      "hypotheses": "Taking the same total resistance as the graph with unit weights forces the sole conductance to equal one. The single edge is fixed as an unordered edge by each automorphism.",
+      "nonvacuity": "For two vertices the unit conductance is feasible and invariant and achieves the same algebraic connectivity as every feasible weight.",
+      "quantifiers": "The original wording says every graph, and the formal statement considers every connected graph of order at least three, omitting the routine two-vertex case.",
+      "scope_and_credit": "The boundary clarification is supplied by the frozen manuscript to keep the formal order restriction faithful to the original authors’ spectral question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8325d45a04875ebaf9d6e655a6dcea1bc4d45f5d03006af466a4d88562f8a8a3",
+  "repository": "lean4human/L4H-20261210-191225-B283-FiedlerResistanceInvariantWeights",
+  "reviewer_operation": "site-review-BoUIHYW5QE9WjrdOnHBeok7ceElKZpz_l-iRyvzvMhk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the whole paper (14 pages), including the graph and weighting definitions on page 3, the spectral characterization on page 4, harmonic and total resistance on page 5, and equation (3) with the following conjecture on page 7. The complete original assertion is expressed by the frozen graph quantifiers, positivity and resistance equality, the automorphism predicate and the existential attainment comparison against every feasible weight. The two-vertex case is automatic and smaller graphs lack a second eigenvalue. The original manuscript, both decoded languages and the Lean definitions agree on every substantive condition. The fixed result negates precisely this claim.",
+  "source_digest": "656f5e52bad5ca7d56d5379e2d8e6ff6ac904655602132a17956b9ea03171f09",
+  "target_id": "proposition"
+}
