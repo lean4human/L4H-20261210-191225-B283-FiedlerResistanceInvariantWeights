@@ -24,6 +24,30 @@
           "value": "这个猜想考察在固定总有效电阻的约束下，能否让代数连通性的最大化边权保持底图的全部对称性。"
         }
       },
+      "review": {
+        "boundary_cases": "The order-two connected simple graph has only one edge and feasibility forces unit conductance, yielding an invariant maximum. Orders below two have no second eigenvalue. PairRes counts non-diagonal vertex pairs once, while EffRes defines the coincident pair as zero.",
+        "correspondence": {
+          "conclusion": "There exists a feasible invariant assignment whose algebraic connectivity is at least that of every feasible competitor, including those that break graph symmetry.",
+          "correspondence": "The nine renamed definitions and wishpool_target_prop in the frozen file have the same bodies as wLap through claim in the fixed upstream lines 58–101 after identifier renaming and the local noncomputable modifiers. The domains and directions agree with the paper and both decoded translations.",
+          "definitions": "Section 2 specifies positive weights on unordered edges, the unit-weight graph and the ordinary weighted Laplacian. Section 3 defines the second eigenvalue using a Rayleigh quotient. Section 4 defines the harmonic extension, reciprocal-current pair resistance and total unordered-pair resistance.",
+          "hypotheses": "The graph is finite, connected and simple, with enough vertices for the second eigenvalue. The optimizer and competitors have strictly positive edge conductances and total effective resistance equal to the unit-weight baseline. Invariance applies to the optimizer.",
+          "reviewer": "site-review-BoUIHYW5QE9WjrdOnHBeok7ceElKZpz_l-iRyvzvMhk",
+          "scope": "This is the authors’ complete graph-wide invariance conjecture. The general quantitative optimization directions for paths and graphs discussed in the introduction are recorded separately, along with the paper’s low-order path results and the team’s exact K₂,₃ disproof.",
+          "source_statement": "The original unnumbered conjecture in Section 5, page 7, follows equation (3) in arXiv:2306.08187v1 and repeats the abstract and final paragraph of Section 1. It asks whether every graph has an automorphism-invariant optimizer at the unweighted total resistance."
+        },
+        "dependencies": "The target uses Mathlib graph connectivity, real ordered algebra, matrices and dot products. Mathematical identification uses the original paper’s Courant–Fischer formula and Definitions 4.1–4.2. The proof candidate imports Target and the upstream refutation at the full pinned SHA.",
+        "domains": "Finite graphs are represented on Fin n, with decidable adjacency and Sym2-indexed real conductances. Nonedges are ignored. All comparisons use the positive connected domain, the ordinary Laplacian and real-valued harmonic voltages.",
+        "evidence": {
+          "audit_sha256": "2749ac8a3cd0d1eb4bf1eeadc29dcdd8662b489fea2321ff2c1b9456d9f9ec05",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8325d45a04875ebaf9d6e655a6dcea1bc4d45f5d03006af466a4d88562f8a8a3"
+        },
+        "nonvacuity": "The unit-weight assignment is always feasible and invariant. The mean-zero nonzero test-vector family is nonempty for n at least three. Section 4 assures unique harmonic extension on the positive connected domain, so all resistances used in the comparison are finite.",
+        "preparer": "site-publication-43e0e00afe2a095da4073dfa574d02ba99580f3e",
+        "reviewer": "site-review-BoUIHYW5QE9WjrdOnHBeok7ceElKZpz_l-iRyvzvMhk",
+        "source_sha256": "656f5e52bad5ca7d56d5379e2d8e6ff6ac904655602132a17956b9ea03171f09",
+        "target_digest": "8f530b0f5684d9562fb1f99a24b5b342bd590124cce940639871f7cb6796d471"
+      },
       "source": {
         "authors": [
           "Alonso Cruz Ortega",
@@ -35,7 +59,7 @@
         "revision": "43e0e00afe2a095da4073dfa574d02ba99580f3e",
         "sha256": "656f5e52bad5ca7d56d5379e2d8e6ff6ac904655602132a17956b9ea03171f09"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8f530b0f5684d9562fb1f99a24b5b342bd590124cce940639871f7cb6796d471"
     }
   }
